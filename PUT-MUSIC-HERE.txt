@@ -1,0 +1,2 @@
+Put your songs in this folder as music1.mp3, music2.mp3, music3.mp3 and so on.
+Then list them under "songs" in config.js.

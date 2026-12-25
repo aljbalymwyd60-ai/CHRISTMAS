@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17314a">
+<title>A Christmas gift</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4L10 30h9L6 54h52L45 30h9z' fill='%232f7a55'/%3E%3Ccircle cx='32' cy='8' r='7' fill='%23f2c14e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=Dancing+Script:wght@600&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="login">
+<svg id="scene" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="player">
+<button id="skip" aria-label="Skip to another song" title="Skip to another song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l10 7-10 7zM16 5h3v14h-3z"/></svg></button>
+<button id="music">
+  <svg class="disc" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="49" fill="#1d232e"/><g fill="none" stroke="#66758a" stroke-width="1.2"><circle cx="50" cy="50" r="45"/><circle cx="50" cy="50" r="41"/><circle cx="50" cy="50" r="37"/><circle cx="50" cy="50" r="33"/></g>
+    <path d="M50 50L20 11A49 49 0 0 1 41 2zM50 50L80 89A49 49 0 0 1 59 98z" fill="#fff" opacity=".34"/>
+    <circle cx="50" cy="50" r="28" fill="#b22e46"/><circle cx="50" cy="50" r="26" fill="none" stroke="#f2c14e" stroke-width="2.5"/>
+    <path d="M50 25l-7 9h3l-6 8h20l-6-8h3z" fill="#4fae7f"/><circle cx="50" cy="26" r="2.6" fill="#f2c14e"/>
+    <path d="M50 58v14M44 61.5l12 7M56 61.5l-12 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="33" cy="50" r="2.6" fill="#f2c14e"/><circle cx="67" cy="50" r="2.6" fill="#f2c14e"/>
+    <circle cx="50" cy="50" r="4" fill="#11151d"/>
+  </svg>
+  <span class="pp" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="i-play" d="M8 5l12 7-12 7z"/><path class="i-pause" d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z"/></svg></span>
+</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<section class="view" id="login">
+  <form id="form">
+    <div id="tag">
+      <span class="hole"></span>
+      <span class="sprig" data-art="holly"></span>
+      <h1>Merry Christmas</h1>
+      <label for="code">Type your code to open your gift.</label>
+      <input id="code" placeholder="Your code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" aria-describedby="err">
+      <button id="go">Open my gift</button>
+      <div id="err" role="alert"></div>
+    </div>
+  </form>
+</section>
+
+<section class="view" id="home">
+  <div class="top"><button class="alt" id="leave">Change code</button></div>
+  <div id="hscroll">
+    <h1 id="hello" dir="auto"></h1>
+    <p id="sub">Three presents for you. Open them in any order.</p>
+    <div id="gifts"></div>
+  </div>
+</section>
+
+<section class="view" id="drawV">
+  <div class="top ctl"><button class="alt back">Back</button><h2>Draw</h2><span></span></div>
+  <canvas id="dbg" class="stage" aria-hidden="true"></canvas>
+  <canvas id="draw" class="stage" aria-label="Glowing drawing canvas"></canvas>
+  <div class="dbar ctl" id="dctl">
+    <p class="pill" id="dname" role="status" aria-live="polite"></p>
+    <div class="tools"><button class="sel" data-g="snow">Snow</button><button data-g="flower">Flowers</button></div>
+    <div class="tools"><button class="alt" id="ers">Eraser</button><button class="alt" id="clr">Clear</button><button id="dstyle">Change brush</button><button class="alt" id="dsave">Save</button></div>
+  </div>
+</section>
+
+<section class="view" id="gameV">
+  <div class="top"><button class="alt back">Back</button><h2 id="gname"></h2><span></span></div>
+  <div id="hud"><span id="hudA"></span><span id="hudB"></span></div>
+  <div id="frame">
+    <div id="stage"></div>
+    <div id="gpanel"><div class="gp-pic"></div><h2 id="gtitle" dir="auto"></h2><p id="gtext"></p><div class="tools"><button class="back" id="gdone" hidden>Back to my presents</button><button id="gplay">Start</button></div></div>
+  </div>
+</section>
+
+<section class="view" id="treeV">
+  <div id="treeBox"></div>
+  <div class="top"><button class="alt back">Back</button><h2>Your tree</h2><span></span></div>
+  <div id="tpanel">
+    <p id="thint" role="status"></p>
+    <div id="ttabs" role="tablist"><button role="tab" aria-selected="true" data-s="tOrn">Ornaments</button><button role="tab" aria-selected="false" data-s="tLights">Lights</button><button role="tab" aria-selected="false" data-s="tTop">Topper</button></div>
+    <div class="tsec on" id="tOrnS"><h3>Ornaments</h3><div id="tOrn"></div></div>
+    <div class="tsec" id="tLightsS"><h3>Lights</h3><div id="tLights"></div></div>
+    <div class="tsec" id="tTopS"><h3>Topper</h3><div id="tTop"></div></div>
+    <div class="row foot"><button class="alt" id="tsnow">Snow: on</button><button class="alt" id="treset">Reset</button></div>
+  </div>
+</section>
+
+<div id="letter" role="dialog" aria-modal="true" aria-labelledby="ltitle">
+  <div class="bigenv" aria-hidden="true"><div class="e-back"></div><div class="e-paper"></div><div class="e-front"></div><div class="e-flap"></div><div class="e-seal"><i></i><i></i></div></div>
+  <div class="holder"><article id="sheet">
+    <span class="hl" data-art="holly"></span><span class="hr" data-art="holly"></span>
+    <h2 id="ltitle" dir="auto"></h2>
+    <div id="lbody" dir="auto"></div>
+    <div class="wax" data-art="tree"></div>
+  </article></div>
+  <button class="alt" id="lclose">Close letter</button>
+</div>
+
+<script src="config.js"></script>
+<script src="js/art.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/games.js"></script>
+<script src="js/tree.js"></script>
+<script src="js/letter.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
